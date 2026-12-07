@@ -171,3 +171,7 @@ python scripts/e2e_test.py --base http://localhost:8000/api/v1 --db evermos_mini
 Script membuat user baru setiap dijalankan dan menguji seluruh endpoint, termasuk otorisasi, rollback transaksi, dan pembelian paralel.
 
 **Postman:** import `postman/Evermos-Mini.postman_collection.json`. Jalankan request **Login** terlebih dahulu; token otomatis tersimpan ke variabel `{{token}}`.
+
+## Lisensi
+
+Dirilis di bawah [MIT License](LICENSE).
