@@ -1,0 +1,956 @@
+{
+  "info": {
+    "name": "Evermos Mini Project",
+    "description": "Collection untuk REST API Evermos Mini Project. Jalankan Login dulu, token otomatis tersimpan.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi\",\n  \"kata_sandi\": \"123456\",\n  \"no_telp\": \"081234567890\",\n  \"tanggal_Lahir\": \"02/01/2000\",\n  \"pekerjaan\": \"developer\",\n  \"email\": \"budi@mail.com\",\n  \"id_provinsi\": \"11\",\n  \"id_kota\": \"1101\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"no_telp\": \"081234567890\",\n  \"kata_sandi\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Token otomatis disimpan ke variabel {{token}}."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r.status && r.data && r.data.token) {",
+                  "  pm.collectionVariables.set('token', r.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "My Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"pekerjaan\": \"backend developer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Field yang tidak dikirim tidak diubah."
+          }
+        },
+        {
+          "name": "Get My Alamat",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user/alamat?judul_alamat=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user",
+                "alamat"
+              ],
+              "query": [
+                {
+                  "key": "judul_alamat",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Alamat By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user/alamat/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user",
+                "alamat",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Alamat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user/alamat",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user",
+                "alamat"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"judul_alamat\": \"Rumah\",\n  \"nama_penerima\": \"Budi\",\n  \"no_telp\": \"081234567890\",\n  \"detail_alamat\": \"Jl. Merdeka No. 1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Alamat",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user/alamat/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user",
+                "alamat",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_penerima\": \"Budi\",\n  \"no_telp\": \"081234567890\",\n  \"detail_alamat\": \"Jl. Merdeka No. 10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Alamat",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user/alamat/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "user",
+                "alamat",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Toko",
+      "item": [
+        {
+          "name": "My Toko",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/toko/my",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toko",
+                "my"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Toko",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/toko?limit=10&page=1&nama=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toko"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "nama",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Toko By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/toko/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toko",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Toko",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/toko/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "toko",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "nama_toko",
+                  "value": "Budi Store",
+                  "type": "text"
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "description": "Hanya pemilik toko. Foto: jpg/png/webp, maks 2 MB."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Category",
+      "item": [
+        {
+          "name": "Get All Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/category?search=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Category By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/category/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Category (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/category",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_category\": \"Fashion\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Category (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/category/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_category\": \"Fashion Pria\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Category (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/category/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "category",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "item": [
+        {
+          "name": "Get All Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/product?nama_produk=&limit=10&page=1&category_id=&toko_id=&min_harga=&max_harga=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product"
+              ],
+              "query": [
+                {
+                  "key": "nama_produk",
+                  "value": ""
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "category_id",
+                  "value": ""
+                },
+                {
+                  "key": "toko_id",
+                  "value": ""
+                },
+                {
+                  "key": "min_harga",
+                  "value": ""
+                },
+                {
+                  "key": "max_harga",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "nama_produk",
+                  "value": "Kaos Polos",
+                  "type": "text"
+                },
+                {
+                  "key": "category_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "harga_reseller",
+                  "value": "50000",
+                  "type": "text"
+                },
+                {
+                  "key": "harga_konsumen",
+                  "value": "75000",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "deskripsi",
+                  "value": "Kaos katun",
+                  "type": "text"
+                },
+                {
+                  "key": "photos",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "photos",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "description": "1-5 foto di field photos."
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "nama_produk",
+                  "value": "Kaos Polos XL",
+                  "type": "text"
+                },
+                {
+                  "key": "category_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "harga_reseller",
+                  "value": "50000",
+                  "type": "text"
+                },
+                {
+                  "key": "harga_konsumen",
+                  "value": "80000",
+                  "type": "text"
+                },
+                {
+                  "key": "stok",
+                  "value": "20",
+                  "type": "text"
+                },
+                {
+                  "key": "deskripsi",
+                  "value": "Kaos katun",
+                  "type": "text"
+                },
+                {
+                  "key": "photos",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "description": "Field opsional. Jika photos dikirim, semua foto lama diganti."
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transaction",
+      "item": [
+        {
+          "name": "Get All Trx",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trx?limit=10&page=1&search=",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trx"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "search",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Trx By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trx/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trx",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Trx",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/trx",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "trx"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"method_bayar\": \"bca\",\n  \"alamat_kirim\": 1,\n  \"detail_trx\": [\n    {\n      \"product_id\": 2,\n      \"kuantitas\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Province & City",
+      "item": [
+        {
+          "name": "List Provinces",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/provcity/listprovincies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "provcity",
+                "listprovincies"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Cities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/provcity/listcities/11",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "provcity",
+                "listcities",
+                "11"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Province",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/provcity/detailprovince/11",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "provcity",
+                "detailprovince",
+                "11"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail City",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/provcity/detailcity/1101",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "provcity",
+                "detailcity",
+                "1101"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
